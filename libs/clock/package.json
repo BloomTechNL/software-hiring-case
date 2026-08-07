@@ -1,0 +1,33 @@
+{
+  "name": "@technical/clock",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./src/index.ts",
+        "default": "./src/index.ts"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit && eslint .",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@technical/file-store": "workspace:*",
+    "@technical/result-monad": "workspace:*",
+    "temporal-polyfill": "^0.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.8",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.17",
+    "@azure/storage-blob": "12.31.0"
+  }
+}

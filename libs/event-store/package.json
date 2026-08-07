@@ -1,0 +1,38 @@
+{
+  "name": "@technical/event-store",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./src/index.ts",
+        "default": "./src/index.ts"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit && eslint .",
+    "test:unit": "vitest run --testNamePattern \"^(?!.*\\[integration\\])\"",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@technical/optional-monad": "workspace:*",
+    "@technical/result-monad": "workspace:*",
+    "@technical/clock": "workspace:*",
+    "@technical/types": "workspace:*",
+    "temporal-polyfill": "^0.3.0",
+    "pg": "^8.20.0",
+    "@types/pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.8",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.17",
+    "uuid": "^13.0.0"
+  }
+}

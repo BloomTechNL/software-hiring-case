@@ -1,0 +1,9 @@
+packages:
+  - 'libs/*'
+  - 'apps/*'
+
+allowBuilds:
+  esbuild: true
+
+ignoredBuiltDependencies:
+  - better-sqlite3
